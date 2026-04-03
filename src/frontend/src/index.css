@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "PlayfairDisplay";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Sorry Letter Design Tokens */
+    /* Background: near-white warm */
+    --background: 0.98 0.005 80;
+    --foreground: 0.18 0.01 30;
+
+    /* Card: warm cream */
+    --card: 0.96 0.018 80;
+    --card-foreground: 0.18 0.01 30;
+
+    --popover: 0.96 0.018 80;
+    --popover-foreground: 0.18 0.01 30;
+
+    /* Primary: dusty rose/mauve */
+    --primary: 0.52 0.085 10;
+    --primary-foreground: 0.98 0.005 80;
+
+    /* Secondary: pale yellow */
+    --secondary: 0.93 0.065 95;
+    --secondary-foreground: 0.25 0.02 30;
+
+    --muted: 0.95 0.012 60;
+    --muted-foreground: 0.55 0.025 30;
+
+    /* Accent: lavender */
+    --accent: 0.87 0.045 290;
+    --accent-foreground: 0.25 0.02 30;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border: warm taupe */
+    --border: 0.78 0.035 55;
+    --input: 0.88 0.02 60;
+    --ring: 0.52 0.085 10;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+
+    /* Custom sorry letter colors */
+    --sorry-rose: oklch(0.52 0.085 10);
+    --sorry-pink-light: oklch(0.88 0.06 10);
+    --sorry-pink-dot: oklch(0.82 0.07 10);
+    --sorry-yellow-dot: oklch(0.88 0.09 95);
+    --sorry-mint-dot: oklch(0.85 0.06 160);
+    --sorry-blue-dot: oklch(0.83 0.05 240);
+    --sorry-lavender-dot: oklch(0.82 0.06 290);
+    --sorry-cream: oklch(0.96 0.018 80);
+    --sorry-taupe: oklch(0.78 0.035 55);
+    --sorry-taupe-dark: oklch(0.68 0.04 50);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Crimson Text", Georgia, serif;
+  }
+}
+
+/* ============================================
+   Background Dot Animation
+   ============================================ */
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes dotFloat {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translateY(-4px) scale(1.2);
+  }
+}
+
+@keyframes dotTwinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+  33% {
+    opacity: 0.9;
+    transform: scale(1.4);
+  }
+  66% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+}
+
+.dot-pulse {
+  animation: dotPulse ease-in-out infinite;
+}
+
+.dot-float {
+  animation: dotFloat ease-in-out infinite;
+}
+
+.dot-twinkle {
+  animation: dotTwinkle ease-in-out infinite;
+}
+
+/* ============================================
+   Card Entry Animation
+   ============================================ */
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-reveal {
+  animation: cardReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================
+   Flower Sway Animation
+   ============================================ */
+@keyframes flowerSway {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.03);
+  }
+}
+
+@keyframes flowerSwayRight {
+  0%,
+  100% {
+    transform: rotate(2deg) scale(1);
+  }
+  50% {
+    transform: rotate(-2deg) scale(1.03);
+  }
+}
+
+.flower-sway {
+  animation: flowerSway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.flower-sway-right {
+  animation: flowerSwayRight 4.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.flower-sway-bottom {
+  animation: flowerSway 5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+.font-playfair {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-crimson {
+  font-family: "Crimson Text", Georgia, serif;
+}
+
+/* ============================================
+   Card Double Border
+   ============================================ */
+.sorry-card {
+  background: var(--sorry-cream);
+  border: 2px solid var(--sorry-taupe-dark);
+  box-shadow: 0 0 0 6px var(--sorry-cream), 0 0 0 8px var(--sorry-taupe), 0 20px
+    60px rgba(180, 140, 120, 0.22), 0 8px 24px rgba(180, 140, 120, 0.14);
+}
+
+/* ============================================
+   Divider
+   ============================================ */
+.floral-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.floral-divider::before,
+.floral-divider::after {
+  content: "";
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    oklch(0.78 0.035 55),
+    transparent
+  );
+}
